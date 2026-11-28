@@ -600,35 +600,72 @@
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <form id="contactForm" novalidate data-aos="fade-up" data-aos-delay="200">
               <div class="row gy-4">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <label for="firstName" class="form-label">Vardas</label>
+                  <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Jūsų vardas">
+                  <div class="invalid-feedback" id="firstNameError"></div>
                 </div>
 
-                <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label">Pavardė</label>
+                  <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Jūsų pavardė">
+                  <div class="invalid-feedback" id="lastNameError"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label">El. paštas</label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="vardas@pavyzdys.lt">
+                  <div class="invalid-feedback" id="emailError"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Telefono numeris</label>
+                  <input type="tel" id="phone" name="phone" class="form-control" placeholder="+370 6xx xxxxx" inputmode="numeric" maxlength="13">
+                  <div class="invalid-feedback" id="phoneError"></div>
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <label for="address" class="form-label">Adresas</label>
+                  <input type="text" id="address" name="address" class="form-control" placeholder="Gatvė, namo nr., miestas">
+                  <div class="invalid-feedback" id="addressError"></div>
                 </div>
 
                 <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <label for="question1" class="form-label">
+                    1. Kaip vertinate paslaugų kainas? (1-10): <strong id="q1Val">5</strong>
+                  </label>
+                  <input type="range" class="form-range" id="question1" name="question1" min="1" max="10" value="5">
+                  <div class="invalid-feedback d-block" id="question1Error"></div>
                 </div>
 
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
-
-                  <button type="submit">Send Message</button>
+                <div class="col-md-12">
+                  <label for="question2" class="form-label">
+                    2. Kaip vertinate informacijos aiškumą? (1-10): <strong id="q2Val">5</strong>
+                  </label>
+                  <input type="range" class="form-range" id="question2" name="question2" min="1" max="10" value="5">
+                  <div class="invalid-feedback d-block" id="question2Error"></div>
                 </div>
 
+                <div class="col-md-12">
+                  <label for="question3" class="form-label">
+                    3. Kokia tikimybė, kad rekomenduosite mus kitiems? (1-10): <strong id="q3Val">5</strong>
+                  </label>
+                  <input type="range" class="form-range" id="question3" name="question3" min="1" max="10" value="5">
+                  <div class="invalid-feedback d-block" id="question3Error"></div>
+                </div>
+
+                <div class="col-md-12 text-center d-flex justify-content-center gap-3">
+                  <button type="submit" id="submitBtn" class="btn btn-primary px-5 py-2" disabled>Siųsti</button>
+                  <button type="button" id="resetBtn" class="btn btn-outline-secondary px-5 py-2">Išvalyti</button>
+                </div>
               </div>
             </form>
+
+            <div id="formResults" class="mt-4 p-4 border rounded bg-light" style="display: none;"></div>
+
           </div><!-- End Contact Form -->
 
         </div>
@@ -638,7 +675,10 @@
     </section><!-- /Contact Section -->
 
   </main>
-
+<!--1. Kaip vertinate paslaugų kainas? (1-10):
+2. Kaip vertinate informacijos aiškumą? (1-10):
+3. Kokia tikimybė, kad rekomenduosite mus kitiems? (1-10):
+-->
   <footer id="footer" class="footer position-relative light-background">
     <div class="container">
       <h3 class="sitename">Rytis Parnarauskas</h3>
@@ -685,6 +725,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
