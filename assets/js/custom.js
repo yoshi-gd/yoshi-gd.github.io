@@ -16,9 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const q2Val = document.getElementById('q2Val');
   const q3Val = document.getElementById('q3Val');
 
-  // Tik raidės (įskaitant lietuviškas ir kitas abėcėlines raides)
   const lettersOnlyRegex = /^[\p{L}]+$/u;
-  // Bazinis el. pašto formato patikrinimas
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function setFieldState(input, errorEl, errorMessage, showValid = true) {
@@ -100,7 +98,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return '';
     }
 
-    // Automatiškai pridedame tik "+" priekyje, o skaičius (įskaitant 370) suveda vartotojas
     return `+${digits}`;
   }
 
@@ -152,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return allValid;
   }
 
-  // Realaus laiko klausytojai tekstiniams ir el. pašto laukams
+
   [
     [firstName, document.getElementById('firstNameError'), 'Vardas'],
     [lastName, document.getElementById('lastNameError'), 'Pavardė']
@@ -193,7 +190,6 @@ document.addEventListener('DOMContentLoaded', function () {
     updateSubmitButtonState();
   });
 
-  // Realaus laiko klausytojai 3 vertinimo klausimams
   [
     [q1, q1Val, document.getElementById('question1Error')],
     [q2, q2Val, document.getElementById('question2Error')],
@@ -213,15 +209,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (resetBtn) {
     resetBtn.addEventListener('click', function () {
-        // 1. Atstatome visus formos laukus į numatytąsias HTML reikšmes (tekstiniai laukai ištuštėja, slankikliai grįžta į 5)
         form.reset();
 
-        // 2. Atstatome šalia slankiklių rodomus skaičius į pradinę reikšmę (5)
         if (q1Val) q1Val.textContent = q1.value;
         if (q2Val) q2Val.textContent = q2.value;
         if (q3Val) q3Val.textContent = q3.value;
 
-        // 3. Išvalome visus validacijos klaidų pranešimus ir raudonus rėmelius
         const allInputs = [firstName, lastName, email, phone, address, q1, q2, q3];
         allInputs.forEach((input) => {
         if (input) {
@@ -245,20 +238,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         });
 
-        // 4. Išvalome ir paslepiame formos apačioje pavaizduotus duomenis bei vidurkį
         if (resultsContainer) {
         resultsContainer.innerHTML = '';
         resultsContainer.style.display = 'none';
         }
 
-        // 5. Grąžiname mygtuką „Siųsti“ į pradinę neaktyvią būseną
         if (submitBtn) {
         submitBtn.disabled = true;
         }
     });
     }
 
-  // Pradinė būsena: parodome reikalavimus dėl tuščių privalomų laukų ir laikome mygtuką neaktyvų
   updateSubmitButtonState();
 
   if (form && resultsContainer) {
@@ -300,4 +290,177 @@ document.addEventListener('DOMContentLoaded', function () {
       `;
     });
   }
+
 });
+
+const STORAGE_RAKTAS = "igudziuBusenos";
+
+let igudziai = [
+  { pavadinimas: "Javascript ivykiai", busena: "Planuojama", xp: 60 },
+  { pavadinimas: "DOM valdymas", busena: "Planuojama", xp: 50 },
+  { pavadinimas: "html pagrindai", busena: "Mokomasi", xp: 50 },
+  { pavadinimas: "css stilizavimas", busena: "Mokomasi", xp: 40 },
+  { pavadinimas: "Responsive dizainas", busena: "Atlikta", xp: 60 },
+  { pavadinimas: "Github pages", busena: "Atlikta", xp: 40 },
+  { pavadinimas: "Git pagrindai", busena: "Atlikta", xp: 50 }
+];
+
+function issaugotiBusenas() {
+  let busenuMasyvas = [];
+
+  for (let i = 0; i < igudziai.length; i++) {
+    busenuMasyvas.push(igudziai[i].busena);
+  }
+
+  localStorage.setItem(STORAGE_RAKTAS, JSON.stringify(busenuMasyvas));
+}
+
+function atkurtiBusenas() {
+  let issaugotasTekstas = localStorage.getItem(STORAGE_RAKTAS);
+
+  if (!issaugotasTekstas) {
+    return;
+  }
+
+  let issaugotosBusenos = JSON.parse(issaugotasTekstas);
+
+  for (let i = 0; i < igudziai.length; i++) {
+    if (issaugotosBusenos[i]) {
+      igudziai[i].busena = issaugotosBusenos[i];
+    }
+  }
+}
+
+function atvaizduotiIgudziuKorteles() {
+  let planuojamaStulpelis = document.getElementById("stulpelis-planuojama");
+  let mokomasiStulpelis = document.getElementById("stulpelis-mokomasi");
+  let atliktaStulpelis = document.getElementById("stulpelis-atlikta");
+
+  if (!planuojamaStulpelis || !mokomasiStulpelis || !atliktaStulpelis) {
+    return;
+  }
+
+  planuojamaStulpelis.innerHTML = "";
+  mokomasiStulpelis.innerHTML = "";
+  atliktaStulpelis.innerHTML = "";
+
+  for (let i = 0; i < igudziai.length; i++) {
+    let igudis = igudziai[i];
+
+    let kortele = document.createElement("div");
+    kortele.style.border = "1px solid #ccc";
+    kortele.style.padding = "10px";
+    kortele.style.margin = "8px";
+    kortele.style.borderRadius = "6px";
+
+    let selPlanuojama = igudis.busena === "Planuojama" ? "selected" : "";
+    let selMokomasi = igudis.busena === "Mokomasi" ? "selected" : "";
+    let selAtlikta = igudis.busena === "Atlikta" ? "selected" : "";
+
+    kortele.innerHTML = `
+      <strong>${igudis.pavadinimas}</strong><br>
+      <span>XP: ${igudis.xp}</span><br>
+      <label>Būsena: </label>
+      <select onchange="pakeistiIgudzioBusena(${i}, this.value)">
+        <option value="Planuojama" ${selPlanuojama}>Planuojama</option>
+        <option value="Mokomasi" ${selMokomasi}>Mokomasi</option>
+        <option value="Atlikta" ${selAtlikta}>Atlikta</option>
+      </select>
+    `;
+
+    if (igudis.busena === "Planuojama") {
+      planuojamaStulpelis.appendChild(kortele);
+    } else if (igudis.busena === "Mokomasi") {
+      mokomasiStulpelis.appendChild(kortele);
+    } else if (igudis.busena === "Atlikta") {
+      atliktaStulpelis.appendChild(kortele);
+    }
+  }
+}
+
+function perskaiciuotiProgresa() {
+  let totalXpTekstas = document.getElementById("totalXp");
+  let lygisTekstas = document.getElementById("lygis");
+  let rangasTekstas = document.getElementById("rangas");
+  let progresoJuosta = document.getElementById("file");
+  let progresoTekstas = document.getElementById("progresoProcentas");
+
+  let bendrasXp = 0;
+  for (let i = 0; i < igudziai.length; i++) {
+    if (igudziai[i].busena === "Atlikta") {
+      bendrasXp = bendrasXp + igudziai[i].xp;
+    }
+  }
+
+  let lygis = 1;
+  let rangas = "Pradedantysis";
+  let progresas = 0;
+
+  if (bendrasXp >= 300) {
+    lygis = 4;
+    rangas = "Profesionalas";
+    progresas = 100;
+  } else if (bendrasXp >= 150) {
+    lygis = 3;
+    rangas = "Specialistas";
+    progresas = Math.round(((bendrasXp - 150) / (300 - 150)) * 100);
+  } else if (bendrasXp >= 50) {
+    lygis = 2;
+    rangas = "Praktikantas";
+    progresas = Math.round(((bendrasXp - 50) / (150 - 50)) * 100);
+  } else {
+    lygis = 1;
+    rangas = "Pradedantysis";
+    progresas = Math.round((bendrasXp / 50) * 100);
+  }
+
+  if (totalXpTekstas) totalXpTekstas.textContent = bendrasXp;
+  if (lygisTekstas) lygisTekstas.textContent = lygis;
+  if (rangasTekstas) rangasTekstas.textContent = rangas;
+
+  if (progresoJuosta) {
+    progresoJuosta.value = progresas;
+    progresoJuosta.textContent = progresas + "%";
+  }
+
+  if (progresoTekstas) {
+    progresoTekstas.textContent = progresas + "%";
+  }
+}
+
+function atnaujintiStatistika() {
+  let visiIgudziaiTekstas = document.getElementById("visiIgudziai");
+  let atliktiIgudziaiTekstas = document.getElementById("atliktiIgudziai");
+  let atliktiProcentaiTekstas = document.getElementById("atliktiProcentai");
+
+  let visasKiekis = igudziai.length;
+  let atliktaKiekis = 0;
+
+  for (let i = 0; i < igudziai.length; i++) {
+    if (igudziai[i].busena === "Atlikta") {
+      atliktaKiekis = atliktaKiekis + 1;
+    }
+  }
+
+  let procentasAtlikta = 0;
+  if (visasKiekis > 0) {
+    procentasAtlikta = Math.round((atliktaKiekis / visasKiekis) * 100);
+  }
+
+  if (visiIgudziaiTekstas) visiIgudziaiTekstas.textContent = visasKiekis;
+  if (atliktiIgudziaiTekstas) atliktiIgudziaiTekstas.textContent = atliktaKiekis;
+  if (atliktiProcentaiTekstas) atliktiProcentaiTekstas.textContent = procentasAtlikta + "%";
+}
+
+function pakeistiIgudzioBusena(indeksas, naujaBusena) {
+  igudziai[indeksas].busena = naujaBusena;
+  issaugotiBusenas();
+  atvaizduotiIgudziuKorteles();
+  perskaiciuotiProgresa();
+  atnaujintiStatistika();
+}
+
+atkurtiBusenas();
+atvaizduotiIgudziuKorteles();
+perskaiciuotiProgresa();
+atnaujintiStatistika();
